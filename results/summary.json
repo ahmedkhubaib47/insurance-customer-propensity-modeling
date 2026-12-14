@@ -1,0 +1,512 @@
+{
+  "data_provenance": "Real public TICDATA2000 benchmark data downloaded from the UCI Machine Learning Repository (Insurance Company Benchmark COIL 2000).",
+  "train_n": 5822,
+  "train_positives": 348,
+  "eval_n": 4000,
+  "eval_positives": 238,
+  "lasso": {
+    "lambda_min": 0.002644,
+    "n_variables_lambda_min": 32,
+    "lambda_1se": 0.008862,
+    "n_variables_lambda_1se": 13,
+    "coefficients_lambda_min": [
+      {
+        "feature": "V82",
+        "coefficient": 1.848846,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V81",
+        "coefficient": 0.880846,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V85",
+        "coefficient": 0.396016,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V83",
+        "coefficient": 0.264566,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V47",
+        "coefficient": 0.205451,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V58",
+        "coefficient": 0.161579,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V62",
+        "coefficient": 0.140076,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V46",
+        "coefficient": -0.138014,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V21",
+        "coefficient": -0.131348,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V44",
+        "coefficient": 0.12266,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V59",
+        "coefficient": 0.106177,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V41",
+        "coefficient": -0.10375,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V57",
+        "coefficient": 0.101511,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V73",
+        "coefficient": -0.071362,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V53",
+        "coefficient": -0.061284,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V18",
+        "coefficient": -0.050842,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V16",
+        "coefficient": 0.050659,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V10",
+        "coefficient": 0.049932,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V4",
+        "coefficient": 0.046294,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V32",
+        "coefficient": 0.046202,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V42",
+        "coefficient": 0.044383,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V43",
+        "coefficient": 0.042301,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V22",
+        "coefficient": 0.033026,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V40",
+        "coefficient": 0.026561,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V75",
+        "coefficient": -0.023065,
+        "group": "Product ownership"
+      },
+      {
+        "feature": "V30",
+        "coefficient": -0.019814,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V7",
+        "coefficient": 0.017328,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V11",
+        "coefficient": -0.016975,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V6",
+        "coefficient": -0.016004,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V9",
+        "coefficient": -0.012882,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V37",
+        "coefficient": -0.006123,
+        "group": "Sociodemographic"
+      },
+      {
+        "feature": "V29",
+        "coefficient": -0.005636,
+        "group": "Sociodemographic"
+      }
+    ]
+  },
+  "auc": {
+    "logistic": {
+      "auc": 0.718931,
+      "ci_lower": 0.685277,
+      "ci_upper": 0.752585
+    },
+    "lasso_lambda_min": {
+      "auc": 0.724249,
+      "ci_lower": 0.690447,
+      "ci_upper": 0.758051
+    },
+    "lasso_lambda_1se": {
+      "auc": 0.708739,
+      "ci_lower": 0.673703,
+      "ci_upper": 0.743775
+    }
+  },
+  "paired_delong_lasso_vs_logistic": {
+    "statistic": 0.681532,
+    "p_value": 0.495535
+  },
+  "top_800": {
+    "lasso": {
+      "k": 800,
+      "positives_total": 238,
+      "positives_captured": 114,
+      "precision_at_k": 0.1425,
+      "recall_at_k": 0.478992,
+      "base_rate": 0.0595,
+      "lift_at_k": 2.394958,
+      "random_benchmark_captured": 47.6
+    },
+    "logistic": {
+      "k": 800,
+      "positives_total": 238,
+      "positives_captured": 116,
+      "precision_at_k": 0.145,
+      "recall_at_k": 0.487395,
+      "base_rate": 0.0595,
+      "lift_at_k": 2.436975,
+      "random_benchmark_captured": 47.6
+    }
+  },
+  "decile_lift_lasso": [
+    {
+      "decile": 1,
+      "customers": 400,
+      "positives": 76,
+      "response_rate": 0.19,
+      "lift": 3.193277,
+      "cumulative_positives": 76,
+      "cumulative_recall": 0.319328
+    },
+    {
+      "decile": 2,
+      "customers": 400,
+      "positives": 38,
+      "response_rate": 0.095,
+      "lift": 1.596639,
+      "cumulative_positives": 114,
+      "cumulative_recall": 0.478992
+    },
+    {
+      "decile": 3,
+      "customers": 400,
+      "positives": 29,
+      "response_rate": 0.0725,
+      "lift": 1.218487,
+      "cumulative_positives": 143,
+      "cumulative_recall": 0.60084
+    },
+    {
+      "decile": 4,
+      "customers": 400,
+      "positives": 28,
+      "response_rate": 0.07,
+      "lift": 1.176471,
+      "cumulative_positives": 171,
+      "cumulative_recall": 0.718487
+    },
+    {
+      "decile": 5,
+      "customers": 400,
+      "positives": 18,
+      "response_rate": 0.045,
+      "lift": 0.756303,
+      "cumulative_positives": 189,
+      "cumulative_recall": 0.794118
+    },
+    {
+      "decile": 6,
+      "customers": 400,
+      "positives": 17,
+      "response_rate": 0.0425,
+      "lift": 0.714286,
+      "cumulative_positives": 206,
+      "cumulative_recall": 0.865546
+    },
+    {
+      "decile": 7,
+      "customers": 400,
+      "positives": 9,
+      "response_rate": 0.0225,
+      "lift": 0.378151,
+      "cumulative_positives": 215,
+      "cumulative_recall": 0.903361
+    },
+    {
+      "decile": 8,
+      "customers": 400,
+      "positives": 8,
+      "response_rate": 0.02,
+      "lift": 0.336134,
+      "cumulative_positives": 223,
+      "cumulative_recall": 0.936975
+    },
+    {
+      "decile": 9,
+      "customers": 400,
+      "positives": 8,
+      "response_rate": 0.02,
+      "lift": 0.336134,
+      "cumulative_positives": 231,
+      "cumulative_recall": 0.970588
+    },
+    {
+      "decile": 10,
+      "customers": 400,
+      "positives": 7,
+      "response_rate": 0.0175,
+      "lift": 0.294118,
+      "cumulative_positives": 238,
+      "cumulative_recall": 1
+    }
+  ],
+  "calibration": {
+    "lasso": {
+      "brier": 0.053356,
+      "mean_predicted": 0.058851,
+      "observed_rate": 0.0595
+    },
+    "logistic": {
+      "brier": 0.05395,
+      "mean_predicted": 0.057878,
+      "observed_rate": 0.0595
+    }
+  },
+  "targeting_economics_illustrative": {
+    "assumed_contact_cost": 5,
+    "assumed_margin_per_policy": 100,
+    "model_expected_profit": 7400,
+    "random_expected_profit": 760,
+    "incremental_profit_vs_random": 6640,
+    "breakeven_precision": 0.05
+  },
+  "logistic_top_coefficients": [
+    {
+      "feature": "V30",
+      "estimate": -45.472383,
+      "std_error": 2514.543429,
+      "z_value": -0.018084,
+      "p_value": 0.985572,
+      "odds_ratio_per_sd": 1.784822e-20,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V31",
+      "estimate": -45.374681,
+      "std_error": 2514.979193,
+      "z_value": -0.018042,
+      "p_value": 0.985606,
+      "odds_ratio_per_sd": 1.968005e-20,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V36",
+      "estimate": -28.754739,
+      "std_error": 1854.792629,
+      "z_value": -0.015503,
+      "p_value": 0.987631,
+      "odds_ratio_per_sd": 3.250689e-13,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V35",
+      "estimate": -28.592012,
+      "std_error": 1851.781249,
+      "z_value": -0.01544,
+      "p_value": 0.987681,
+      "odds_ratio_per_sd": 3.825136e-13,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V69",
+      "estimate": -9.486987,
+      "std_error": 314.215792,
+      "z_value": -0.030193,
+      "p_value": 0.975913,
+      "odds_ratio_per_sd": 0.000076,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V48",
+      "estimate": 6.454151,
+      "std_error": 214.063432,
+      "z_value": 0.030151,
+      "p_value": 0.975947,
+      "odds_ratio_per_sd": 635.333828,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V53",
+      "estimate": -1.264757,
+      "std_error": 1099.935348,
+      "z_value": -0.00115,
+      "p_value": 0.999083,
+      "odds_ratio_per_sd": 0.282308,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V1",
+      "estimate": 0.845364,
+      "std_error": 0.593991,
+      "z_value": 1.423194,
+      "p_value": 0.15468,
+      "odds_ratio_per_sd": 2.328825,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V5",
+      "estimate": -0.790503,
+      "std_error": 0.592948,
+      "z_value": -1.333175,
+      "p_value": 0.182474,
+      "odds_ratio_per_sd": 0.453616,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V47",
+      "estimate": 0.67342,
+      "std_error": 0.12265,
+      "z_value": 5.490598,
+      "p_value": 4.005754e-08,
+      "odds_ratio_per_sd": 1.960933,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V73",
+      "estimate": -0.57204,
+      "std_error": 0.366924,
+      "z_value": -1.559016,
+      "p_value": 0.118993,
+      "odds_ratio_per_sd": 0.564373,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V44",
+      "estimate": 0.570786,
+      "std_error": 0.373967,
+      "z_value": 1.526301,
+      "p_value": 0.126935,
+      "odds_ratio_per_sd": 1.769658,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V50",
+      "estimate": -0.515284,
+      "std_error": 625.61858,
+      "z_value": -0.000824,
+      "p_value": 0.999343,
+      "odds_ratio_per_sd": 0.597331,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V18",
+      "estimate": -0.458154,
+      "std_error": 0.316239,
+      "z_value": -1.448761,
+      "p_value": 0.147404,
+      "odds_ratio_per_sd": 0.63245,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V65",
+      "estimate": -0.457787,
+      "std_error": 0.384361,
+      "z_value": -1.191034,
+      "p_value": 0.23364,
+      "odds_ratio_per_sd": 0.632683,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V59",
+      "estimate": 0.451211,
+      "std_error": 0.144964,
+      "z_value": 3.112584,
+      "p_value": 0.001855,
+      "odds_ratio_per_sd": 1.570213,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V10",
+      "estimate": 0.441066,
+      "std_error": 0.299099,
+      "z_value": 1.474648,
+      "p_value": 0.140307,
+      "odds_ratio_per_sd": 1.554364,
+      "group": "Sociodemographic"
+    },
+    {
+      "feature": "V52",
+      "estimate": 0.435958,
+      "std_error": 0.257995,
+      "z_value": 1.689792,
+      "p_value": 0.091068,
+      "odds_ratio_per_sd": 1.546445,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V60",
+      "estimate": -0.376314,
+      "std_error": 141.744463,
+      "z_value": -0.002655,
+      "p_value": 0.997882,
+      "odds_ratio_per_sd": 0.686387,
+      "group": "Product ownership"
+    },
+    {
+      "feature": "V58",
+      "estimate": 0.309181,
+      "std_error": 0.223023,
+      "z_value": 1.386318,
+      "p_value": 0.16565,
+      "odds_ratio_per_sd": 1.362309,
+      "group": "Product ownership"
+    }
+  ]
+}
