@@ -1,12 +1,16 @@
 Package: insurancepropensity
 Title: Insurance Customer Propensity Modeling (Reconstruction)
-Version: 0.1.0
+Version: 0.2.0
 Author: Ahmed Khubaib
 Description: Reconstructed implementation of a predictive risk modeling
-    project on the public TICDATA2000 benchmark: logistic regression and
-    LASSO propensity models evaluated by ROC AUC, paired DeLong testing,
-    decile lift and a top-800 targeting strategy.
+    project on the public TICDATA2000 benchmark: logistic regression,
+    LASSO, GAM-style spline logistic regression and probability-averaging
+    ensembles, evaluated by ROC AUC with paired DeLong testing, decile
+    lift, top-800 targeting, probability calibration with Platt and
+    isotonic recalibration, profit-curve targeting economics, bootstrap
+    stability analysis and cost-weighted threshold choice.
 Depends: R (>= 4.0)
-Imports: glmnet, pROC, jsonlite
+Imports: glmnet, pROC, jsonlite, splines, stats, graphics, grDevices,
+    utils
 License: All rights reserved
 Encoding: UTF-8

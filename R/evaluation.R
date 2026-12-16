@@ -61,9 +61,12 @@ decile_lift <- function(y, score) {
   do.call(rbind, rows)
 }
 
-#' Brier score and calibration-in-the-large.
+#' Brier score, log-loss and calibration-in-the-large.
 calibration_summary <- function(y, prob) {
+  clipped <- pmin(pmax(prob, 1e-15), 1 - 1e-15)
   list(brier = mean((y - prob)^2),
+       log_loss = -mean(y * log(clipped) +
+                          (1 - y) * log(1 - clipped)),
        mean_predicted = mean(prob),
        observed_rate = mean(y))
 }

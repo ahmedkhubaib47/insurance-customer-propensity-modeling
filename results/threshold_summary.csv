@@ -1,0 +1,4 @@
+"scenario","cost_fp","cost_fn","theoretical_threshold","n_targeted_at_theoretical","precision_at_theoretical","recall_at_theoretical","f1_at_theoretical","empirical_optimal_threshold","n_targeted_empirical","expected_cost_theoretical","expected_cost_empirical_min"
+"Base (FP=5, FN=95)",5,95,0.05,1729,0.101214574898785,0.735294117647059,0.177935943060498,0.0482407462276466,1816,13755,13090
+"Conservative FN (FP=5, FN=20)",5,20,0.2,80,0.3125,0.105042016806723,0.157232704402516,0.187031111220877,92,4535,4495
+"Cheap contact (FP=1, FN=95)",1,95,0.0104166666666667,3957,0.0598938589840788,0.995798319327731,0.112991656734207,0.005,4000,3815,3762

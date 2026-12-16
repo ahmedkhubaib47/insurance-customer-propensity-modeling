@@ -1,0 +1,5 @@
+"scenario","contact_cost","margin","breakeven_probability","optimal_depth","expected_profit","realised_profit","buyers_captured","realised_profit_top800","expected_profit_top800"
+"Cheap contact (cost 1, margin 100)",1,100,0.01,3967,19578.34572829,19733,237,10600,10303.2923379505
+"Base case (cost 5, margin 100)",5,100,0.05,1729,8623.71571394041,8855,175,7400,7103.29233795048
+"High margin (cost 5, margin 250)",5,250,0.02,3311,39720.7716234823,39445,224,24500,23758.2308448762
+"Expensive/low margin (cost 10, margin 50)",10,50,0.2,80,292.136847647995,450,25,-2300,-2448.35383102476

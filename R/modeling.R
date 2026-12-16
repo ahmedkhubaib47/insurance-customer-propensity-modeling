@@ -74,3 +74,28 @@ logistic_coefficients <- function(model) {
   tab$group <- feature_group(tab$feature)
   tab[order(-abs(tab$estimate)), ]
 }
+
+#' Simple probability-averaging ensemble.
+#'
+#' Equal-weight averaging of component probabilities is a deliberately
+#' simple ensemble: with 348 training positives, learned stacking weights
+#' would themselves be noisy, and averaging is known to improve proper
+#' scoring rules when component errors are imperfectly correlated. Weights
+#' are normalised to sum to 1; the result is a probability vector.
+#'
+#' @param prob_list List of equal-length probability vectors.
+#' @param weights Optional non-negative weights (default: equal).
+ensemble_probability <- function(prob_list, weights = NULL) {
+  stopifnot(length(prob_list) >= 2)
+  n <- length(prob_list[[1]])
+  stopifnot(all(vapply(prob_list, length, integer(1)) == n))
+  if (is.null(weights)) weights <- rep(1, length(prob_list))
+  stopifnot(length(weights) == length(prob_list), all(weights >= 0),
+            sum(weights) > 0)
+  weights <- weights / sum(weights)
+  out <- numeric(n)
+  for (i in seq_along(prob_list)) {
+    out <- out + weights[i] * prob_list[[i]]
+  }
+  pmin(pmax(out, 0), 1)
+}
