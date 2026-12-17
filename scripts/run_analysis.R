@@ -327,7 +327,7 @@ save_plot("lasso_coefficients", function() {
   barplot(top$coefficient, names.arg = top$feature, horiz = TRUE,
           las = 1, cex.names = 0.75,
           col = ifelse(top$coefficient > 0, "steelblue", "firebrick"),
-          border = "white", xlab = "LASSO coefficient (standardised scale)",
+          border = "white", xlab = "LASSO coefficient (standardized scale)",
           main = "Largest LASSO coefficients at lambda.min")
 })
 
@@ -388,12 +388,12 @@ save_plot("profit_curves", function() {
     opt <- optimal_depth(curves[[i]], "expected")
     points(opt$depth, opt$expected_profit, pch = 19, col = cols[i])
   }
-  abline(h = 0, col = "grey40", lty = 2)
-  abline(v = 800, col = "grey40", lty = 2)
+  abline(h = 0, col = "gray40", lty = 2)
+  abline(v = 800, col = "gray40", lty = 2)
   text(820, ylim[2] * 0.92, "top-800 rule", cex = 0.8, adj = 0)
   legend("bottomleft",
          c(vapply(headline_scenarios, `[[`, "", "label"),
-           "solid = expected (ex ante)", "dotted = realised (ex post)",
+           "solid = expected (ex ante)", "dotted = realized (ex post)",
            "dot = expected-profit optimum"),
          col = c(cols, "black", "black", "black"),
          lwd = c(rep(2, 4), 2, 1, NA), lty = c(rep(1, 4), 1, 3, NA),
@@ -447,10 +447,10 @@ save_plot("threshold_metrics", function() {
        ylab = "Metric", main = "Precision / recall / F1")
   lines(tt$threshold, tt$recall, type = "b", pch = 17, col = "firebrick")
   lines(tt$threshold, tt$f1, type = "b", pch = 15, col = "darkgreen")
-  abline(v = 5 / 100, col = "grey40", lty = 2)
+  abline(v = 5 / 100, col = "gray40", lty = 2)
   legend("topright", c("Precision", "Recall", "F1",
                        "Cost-optimal t = 0.05"),
-         col = c("steelblue", "firebrick", "darkgreen", "grey40"),
+         col = c("steelblue", "firebrick", "darkgreen", "gray40"),
          pch = c(19, 17, 15, NA), lty = c(1, 1, 1, 2), bty = "n",
          cex = 0.8)
   ch <- threshold_choices[[1]]$grid
@@ -461,13 +461,13 @@ save_plot("threshold_metrics", function() {
        ylab = "Total error cost (FP=5, FN=95)",
        main = "Cost-weighted choice")
   abline(v = threshold_choices[[1]]$theoretical_threshold,
-         col = "grey40", lty = 2)
+         col = "gray40", lty = 2)
   points(threshold_choices[[1]]$empirical_optimal$threshold,
          threshold_choices[[1]]$empirical_optimal$expected_cost,
          pch = 19, col = "firebrick")
   legend("topright", c("Error cost", "Theoretical t = 0.05",
                        "Empirical minimum"),
-         col = c("steelblue", "grey40", "firebrick"),
+         col = c("steelblue", "gray40", "firebrick"),
          lty = c(1, 2, NA), pch = c(NA, NA, 19), bty = "n", cex = 0.8)
 })
 
@@ -569,7 +569,7 @@ summary_list <- list(
     assumptions = paste(
       "Contact cost and policy margin are stated assumptions, not",
       "estimates. Ex-ante expected profit uses Platt-recalibrated LASSO",
-      "probabilities; realised profit uses actual evaluation buyers."),
+      "probabilities; realized profit uses actual evaluation buyers."),
     headline_scenarios = headline_profit,
     sensitivity_grid = profit_grid
   ),

@@ -37,18 +37,18 @@ Results recorded from the original project, pending verification against the rec
 | External AUC 95% confidence interval | 0.6965–0.7615 |
 | Paired DeLong p-value | 0.7505 |
 
-Targeting the model's top 800 customers captures roughly 2.6× as many buyers as random selection of the same size, which is the practical value of the ranking under a limited marketing budget.
+Targeting the model's top 800 customers captures roughly 2.6× as many buyers as random selection of the same size on the recorded benchmark, which is the practical value of the ranking under a limited marketing budget. The random-selection figure is reproduced as recorded; the evaluation base rate implies 47.6 buyers rather than approximately 42, as discussed under "Comparison with the recorded results" below.
 
 ## Reconstruction Disclosure
 
-This repository is a **reconstruction** of the original project from its documented methodology, run on the **real public TICDATA2000 benchmark data** downloaded from UCI. The training/evaluation sizes and positive counts match the recorded figures exactly. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction stands in its place and is labelled as such. All numbers below come from actually running `scripts/run_analysis.R`; machine-readable outputs are in `results/`.
+This repository is a **reconstruction** of the original project from its documented methodology, run on the **real public TICDATA2000 benchmark data** downloaded from UCI. The training/evaluation sizes and positive counts match the recorded figures exactly. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction stands in its place and is labeled as such. All numbers below come from actually running `scripts/run_analysis.R`; machine-readable outputs are in `results/`.
 
 ## Methodology
 
 **Models** (all fitted on the 5,822 training customers only):
 
-- **Logistic regression** on standardised predictors (85 variables; coefficients interpretable as odds ratios per 1 SD).
-- **LASSO logistic regression** (`glmnet`, α = 1), penalty chosen by 10-fold cross-validation maximising AUC; both `lambda.min` (32 variables) and `lambda.1se` (13 variables) are reported.
+- **Logistic regression** on standardized predictors (85 variables; coefficients interpretable as odds ratios per 1 SD).
+- **LASSO logistic regression** (`glmnet`, α = 1), penalty chosen by 10-fold cross-validation maximizing AUC; both `lambda.min` (32 variables) and `lambda.1se` (13 variables) are reported.
 - **Spline GAM logistic**: the LASSO-selected predictor set, with the 18 predictors having ≥ 8 distinct training values expanded in natural cubic spline bases (`splines::ns`, target df = 3) and the remaining 14 kept linear (69 parameters). Interior knots are placed at distinct interior quantiles because several ordinal predictors are so concentrated at one code that default quantile knots collide with the boundary. This relaxes the linearity-in-code assumption of the baseline where the data can support curvature.
 - **Ensembles**: equal-weight averages of predicted probabilities (logistic + LASSO; and all three models). With only 348 training positives, learned stacking weights would themselves be noisy, so simple averaging is used deliberately.
 
@@ -56,7 +56,7 @@ This repository is a **reconstruction** of the original project from its documen
 
 **Calibration.** Reliability diagrams (equal-count decile bins, observed vs predicted with binomial intervals), calibration intercept/slope, and two recalibrators — Platt scaling and isotonic regression via a from-scratch weighted pool-adjacent-violators (PAVA) implementation. Recalibrators are fitted **only** on 5-fold cross-fitted (out-of-fold) training predictions and then applied to evaluation predictions; evaluation outcomes never fit a calibrator. For the LASSO the penalty is fixed at the full-training `lambda.min` during cross-fitting, and the spline variable set is fixed from the full-training selection, so a small amount of selection optimism remains in the calibration fit (noted in Limitations).
 
-**Targeting economics.** Profit curves contact customers in descending probability order. Two curves are reported per scenario: *expected* (ex-ante) profit, Σ(pᵢ·margin − cost) using Platt-recalibrated LASSO probabilities, which is the curve available when the decision is made; and *realised* (ex-post) profit using actual evaluation buyers. The marginal rule is to keep contacting while p > cost/margin. Contact cost and margin are **stated assumptions, not estimates**, so results are given across a sensitivity grid (cost ∈ {1, 2.5, 5, 10, 25} × margin ∈ {50, 100, 250}) plus four headline scenarios, each compared with the fixed top-800 rule.
+**Targeting economics.** Profit curves contact customers in descending probability order. Two curves are reported per scenario: *expected* (ex-ante) profit, Σ(pᵢ·margin − cost) using Platt-recalibrated LASSO probabilities, which is the curve available when the decision is made; and *realized* (ex-post) profit using actual evaluation buyers. The marginal rule is to keep contacting while p > cost/margin. Contact cost and margin are **stated assumptions, not estimates**, so results are given across a sensitivity grid (cost ∈ {1, 2.5, 5, 10, 25} × margin ∈ {50, 100, 250}) plus four headline scenarios, each compared with the fixed top-800 rule.
 
 **Bootstrap stability.** (i) Evaluation-set bootstrap (B = 2,000, scores fixed) for top-decile lift and top-800 captures — this conditions on the fitted model. (ii) Training-set bootstrap refits of the LASSO (B = 200) at fixed `lambda.min`, giving variable inclusion frequencies and sign stability; fixing λ isolates selection/coefficient variability from penalty-selection variability.
 
@@ -96,22 +96,22 @@ The LASSO's top score decile responds at 19.0% (lift 3.19× the 5.95% base rate)
 | Spline GAM | Platt | 0.05381 | 0.2078 | 0.125 | 1.054 |
 | Spline GAM | Isotonic | 0.05391 | 0.2088 | −0.434 | 0.826 |
 
-Perfect calibration is intercept 0, slope 1. The LASSO is already close (slope 0.936); Platt scaling brings the slope to 0.998 with a marginal Brier improvement, and isotonic regression gives the best LASSO Brier score (0.05328). The unpenalised logistic and spline models are over-confident (slopes 0.63 and 0.65 — predictions too extreme, the classic signature of overfitting 85 and 69 parameters to 348 positives). Recalibration mostly repairs this, but not uniformly: Platt scaling fitted on cross-fitted logistic predictions *over-shrinks* when applied to the full model's evaluation probabilities (post-Platt slope 1.78, Brier slightly worse than raw, though log-loss improves), whereas isotonic regression transfers robustly for the logistic model (Brier 0.05353, slope 0.965). The practical lesson is that recalibration fitted out-of-fold is not guaranteed to transfer when the final model is fitted on more data than each cross-fitting fold — it should be validated, not assumed. For the decision analysis below, Platt-recalibrated LASSO probabilities are used, where the correction is small and well-behaved.
+Perfect calibration is intercept 0, slope 1. The LASSO is already close (slope 0.936); Platt scaling brings the slope to 0.998 with a marginal Brier improvement, and isotonic regression gives the best LASSO Brier score (0.05328). The unpenalized logistic and spline models are over-confident (slopes 0.63 and 0.65 — predictions too extreme, the classic signature of overfitting 85 and 69 parameters to 348 positives). Recalibration mostly repairs this, but not uniformly: Platt scaling fitted on cross-fitted logistic predictions *over-shrinks* when applied to the full model's evaluation probabilities (post-Platt slope 1.78, Brier slightly worse than raw, though log-loss improves), whereas isotonic regression transfers robustly for the logistic model (Brier 0.05353, slope 0.965). The practical lesson is that recalibration fitted out-of-fold is not guaranteed to transfer when the final model is fitted on more data than each cross-fitting fold — it should be validated, not assumed. For the decision analysis below, Platt-recalibrated LASSO probabilities are used, where the correction is small and well-behaved.
 
 ![Reliability diagrams](results/figures/calibration_reliability.png)
 
 ### Profit curves and targeting depth
 
-Headline scenarios (assumed economics; expected profit uses recalibrated probabilities, realised profit uses actual buyers):
+Headline scenarios (assumed economics; expected profit uses recalibrated probabilities, realized profit uses actual buyers):
 
-| Scenario | Break-even p | Profit-max depth (expected) | Expected profit | Realised profit at that depth | Buyers captured | Realised profit, top-800 rule |
+| Scenario | Break-even p | Profit-max depth (expected) | Expected profit | Realized profit at that depth | Buyers captured | Realized profit, top-800 rule |
 |---|---:|---:|---:|---:|---:|---:|
 | Cheap contact (cost 1, margin 100) | 0.01 | 3,967 | 19,578 | 19,733 | 237 | 10,600 |
 | Base case (cost 5, margin 100) | 0.05 | 1,729 | 8,624 | 8,855 | 175 | 7,400 |
 | High margin (cost 5, margin 250) | 0.02 | 3,311 | 39,721 | 39,445 | 224 | 24,500 |
 | Expensive / low margin (cost 10, margin 50) | 0.20 | 80 | 292 | 450 | 25 | −2,300 |
 
-The fixed top-800 rule is only sensible for a narrow band of economics. In the base case the expected-profit-maximising depth is 1,729 customers (contact everyone with p > 0.05), worth 8,855 realised vs 7,400 for top-800; with cheap contact or high margins, targeting nearly everyone is optimal and top-800 leaves most of the profit unclaimed; with expensive contact and low margin, only the top 80 should be contacted and the top-800 rule *loses* 2,300. Across the full 15-scenario sensitivity grid (`results/profit_scenarios.csv`), optimal depth ranges from 5 customers (cost 25, margin 50) to all 4,000 (cost 1, margin 250), and expected and realised profit at the chosen depth track each other closely — evidence that the recalibrated probabilities are accurate enough for depth decisions, even though any single scenario's profit level depends entirely on the assumed cost and margin. Under base-case economics, random selection of 800 customers would earn 760 vs the model's 7,400.
+The fixed top-800 rule is only sensible for a narrow band of economics. In the base case the expected-profit-maximizing depth is 1,729 customers (contact everyone with p > 0.05), worth 8,855 realized vs 7,400 for top-800; with cheap contact or high margins, targeting nearly everyone is optimal and top-800 leaves most of the profit unclaimed; with expensive contact and low margin, only the top 80 should be contacted and the top-800 rule *loses* 2,300. Across the full 15-scenario sensitivity grid (`results/profit_scenarios.csv`), optimal depth ranges from 5 customers (cost 25, margin 50) to all 4,000 (cost 1, margin 250), and expected and realized profit at the chosen depth track each other closely — evidence that the recalibrated probabilities are accurate enough for depth decisions, even though any single scenario's profit level depends entirely on the assumed cost and margin. Under base-case economics, random selection of 800 customers would earn 760 vs the model's 7,400.
 
 ![Profit curves](results/figures/profit_curves.png)
 
@@ -127,7 +127,7 @@ Evaluation-set bootstrap (B = 2,000, LASSO scores fixed):
 | Precision@800 | 14.25% | 11.9%–16.9% | 1.2 pp |
 | Lift@800 | 2.39 | 2.10–2.72 | 0.16 |
 
-The targeting signal is clearly real (lift CIs exclude 1 by a wide margin) but the exact capture count is uncertain to roughly ±20 buyers — differences of a few captures between models (110–116 across the models above) are meaningless against this backdrop.
+The targeting signal is well supported (lift CIs exclude 1 by a wide margin), but the exact capture count is uncertain to roughly ±20 buyers; differences of a few captures between models (110–116 across the models above) are not distinguishable against this backdrop.
 
 LASSO coefficient stability (B = 200 training bootstrap refits at fixed `lambda.min`): only 6 of 85 variables are selected in ≥ 90% of refits (V47 and V59 in 100%, V21 99.5%, V82 96.5%, V44 93%, V41 90.5%), 27 variables reach ≥ 50% inclusion, and 6 of the 32 full-sample-selected variables fall below 50% inclusion — the tail of the selected set is genuinely unstable and should not be over-interpreted variable-by-variable. Sign stability is high where it matters: every variable included at least half the time keeps its full-sample sign in ≥ 95.7% of inclusions. Full table in `results/coefficient_stability.csv`.
 
@@ -136,7 +136,7 @@ LASSO coefficient stability (B = 200 training bootstrap refits at fixed `lambda.
 
 ### Threshold analysis
 
-With false-positive cost 5 (a wasted contact) and false-negative cost 95 (forgone net margin at margin 100), the decision-theoretic threshold is 5/(5+95) = 0.05 — exactly the profit break-even probability. At t = 0.05, 1,729 customers are targeted with precision 10.1%, recall 73.5% and F1 0.178. The empirical cost minimum on the evaluation set is nearby (t = 0.048, 1,816 targeted), confirming the theoretical rule is well calibrated to the realised trade-off. By contrast, maximising F1 would choose t = 0.13 (341 targeted, precision 20.8%, recall 29.8%, F1 0.245) — a far more conservative policy that is optimal for neither profit nor error cost under these economics. F1 treats precision and recall symmetrically; the business problem does not. Under a conservative false-negative cost (FP = 5, FN = 20) the theoretical threshold rises to 0.20 (80 targeted, precision 31.3%, recall 10.5%); under cheap contact (FP = 1, FN = 95) it falls to ≈ 0.010, targeting essentially everyone.
+With false-positive cost 5 (a wasted contact) and false-negative cost 95 (forgone net margin at margin 100), the decision-theoretic threshold is 5/(5+95) = 0.05 — exactly the profit break-even probability. At t = 0.05, 1,729 customers are targeted with precision 10.1%, recall 73.5% and F1 0.178. The empirical cost minimum on the evaluation set is nearby (t = 0.048, 1,816 targeted), confirming the theoretical rule is well calibrated to the realized trade-off. By contrast, maximizing F1 would choose t = 0.13 (341 targeted, precision 20.8%, recall 29.8%, F1 0.245) — a far more conservative policy that is optimal for neither profit nor error cost under these economics. F1 treats precision and recall symmetrically; the business problem does not. Under a conservative false-negative cost (FP = 5, FN = 20) the theoretical threshold rises to 0.20 (80 targeted, precision 31.3%, recall 10.5%); under cheap contact (FP = 1, FN = 95) it falls to ≈ 0.010, targeting essentially everyone.
 
 ![Threshold metrics](results/figures/threshold_metrics.png)
 
@@ -153,18 +153,18 @@ The reconstruction broadly corroborates the recorded figures without reproducing
 
 ## Interpretation
 
-For deployment under base-case-like economics, the defensible choice is the LASSO (or the logistic+LASSO ensemble, whose AUC is a hair higher at no calibration cost) with Platt-recalibrated probabilities and a targeting depth set by the cost/margin break-even probability rather than a fixed headcount. The spline GAM shows that relaxing linearity buys no ranking improvement on these ordinal codes and costs calibration unless recalibrated; the ensemble's AUC advantage is within noise. The dominant uncertainties are not model choice but the economics assumptions (optimal depth swings from 80 to ~4,000 across plausible scenarios) and sampling variation in captures (±20 buyers).
+For deployment under base-case-like economics, the defensible choice is the LASSO (or the logistic+LASSO ensemble, whose AUC is slightly higher at no calibration cost) with Platt-recalibrated probabilities and a targeting depth set by the cost/margin break-even probability rather than a fixed headcount. The spline GAM shows that relaxing linearity buys no ranking improvement on these ordinal codes and costs calibration unless recalibrated; the ensemble's AUC advantage is within noise. The dominant uncertainties are not model choice but the economics assumptions (optimal depth swings from 80 to ~4,000 across plausible scenarios) and sampling variation in captures (±20 buyers).
 
 ## Limitations
 
 - The positive class is rare (5.95%), so precision at practical contact volumes remains modest (14.25% at top-800) and AUC differences between reasonable models are not resolvable with 238 evaluation positives.
-- TICDATA2000 reflects a specific market and period; transportability to current portfolios requires revalidation. Predictors are anonymised ordinal codes treated as numeric, as in the original analysis; no causal interpretation is warranted.
+- TICDATA2000 reflects a specific market and period; transportability to current portfolios requires revalidation. Predictors are anonymized ordinal codes treated as numeric, as in the original analysis; no causal interpretation is warranted.
 - Calibration cross-fitting fixes the LASSO penalty and spline variable set from the full training data, so recalibrator fitting retains slight selection optimism. The logistic Platt result shows recalibration can also fail to transfer from cross-fitted to full-model predictions.
 - Evaluation-set bootstrap conditions on the fitted model; it does not capture model-refitting variability in the targeting metrics. Coefficient stability fixes λ, excluding penalty-selection variability.
-- Profit and threshold results depend entirely on assumed contact costs and margins, which are illustrative scenarios, not estimates from the benchmark data. Realised profits are ex-post on one evaluation set.
-- The spline model is unpenalised; a penalised GAM (e.g. ridge on spline bases) or gradient-boosting benchmark under the same protocol would be natural extensions.
+- Profit and threshold results depend entirely on assumed contact costs and margins, which are illustrative scenarios, not estimates from the benchmark data. Realized profits are ex-post on one evaluation set.
+- The spline model is unpenalized; a penalized GAM (e.g. ridge on spline bases) or gradient-boosting benchmark under the same protocol would be natural extensions.
 
-## Reproducing
+## How to run
 
 ```bash
 Rscript scripts/download_data.R  # fetch public data into data/raw/
@@ -173,11 +173,11 @@ Rscript scripts/run_analysis.R   # models, calibration, profit, bootstrap,
                                  # thresholds, figures, results tables
 ```
 
-Requires R (>= 4.0) with the `glmnet`, `pROC` and `jsonlite` packages (see `DESCRIPTION`); `splines` ships with R. Figures use base R graphics (PNG + SVG). The full analysis takes roughly 1–2 minutes on a single core, dominated by LASSO cross-validation and the B = 200 coefficient-stability refits; all seeds are fixed, so outputs are reproducible. Session info from the run that produced the committed results is in `results/session_info.txt`.
+Requires R (>= 4.0) with the `glmnet`, `pROC` and `jsonlite` packages (see `DESCRIPTION`); `splines` ships with R. Figures use base R graphics (PNG + SVG). The full analysis takes roughly 1–2 minutes on a single core, dominated by LASSO cross-validation and the B = 200 coefficient-stability refits; all seeds are fixed, so outputs are reproducible. Session information from the run that produced the results reported here is in `results/session_info.txt`.
 
 The test suite (60 checks, all passing) covers data dimensions and positive counts, model probability validity, PAVA/isotonic correctness on known examples, Platt and isotonic recalibration improving proper scores on simulated miscalibrated data, profit-curve arithmetic on toy data, threshold metrics on toy confusion counts, bootstrap CIs containing point estimates, ensemble probability bounds, and real-data performance sanity checks.
 
-## Repository Structure
+## Repository structure
 
 ```
 R/
@@ -216,10 +216,14 @@ data/sample/       200-row sample of the training data
 
 ## Status
 
-Reconstructed implementation complete and tested on the real public benchmark data, as labelled above, including calibration, profit-curve, bootstrap-stability, spline-GAM, ensemble and threshold analyses. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction from the documented methodology stands in its place and is labelled as such.
+Reconstructed implementation complete and tested on the real public benchmark data, as labeled above, including calibration, profit-curve, bootstrap-stability, spline-GAM, ensemble and threshold analyses. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction from the documented methodology stands in its place and is labeled as such.
 
-## Future Improvements
+## Future improvements
 
-- Penalised GAM / gradient-boosting benchmark under the same evaluation and calibration protocol
+- Penalized GAM / gradient-boosting benchmark under the same evaluation and calibration protocol
 - Nested cross-validation for penalty and variable selection inside calibration cross-fitting
-- Uplift modelling if a randomised contact experiment becomes available (propensity to buy ≠ incremental effect of contact)
+- Uplift modeling if a randomized contact experiment becomes available (propensity to buy ≠ incremental effect of contact)
+
+## Author
+
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.

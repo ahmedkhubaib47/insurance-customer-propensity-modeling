@@ -7,7 +7,7 @@
 #' keeps the LASSO-selected predictor set but expands the predictors with
 #' enough distinct values (>= 8 in training) in natural cubic spline bases
 #' (`splines::ns`), leaving low-cardinality ownership indicators linear.
-#' It is a generalised additive model with unpenalised spline terms,
+#' It is a generalized additive model with unpenalized spline terms,
 #' fitted by ordinary logistic regression.
 #'
 #' Knot placement needs care on these data: several ordinal predictors are

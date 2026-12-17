@@ -87,7 +87,7 @@ pava <- function(y, w = rep(1, length(y))) {
   stopifnot(length(y) == length(w), all(w > 0))
   n <- length(y)
   if (n == 0) return(numeric(0))
-  # Stack of blocks, each summarised by total weight and weighted mean.
+  # Stack of blocks, each summarized by total weight and weighted mean.
   block_weight <- numeric(0)
   block_value <- numeric(0)
   block_size <- integer(0)

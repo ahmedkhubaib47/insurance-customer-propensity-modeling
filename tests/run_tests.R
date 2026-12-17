@@ -41,12 +41,12 @@ check(feature_group("V1") == "Sociodemographic" &&
         feature_group("V85") == "Product ownership",
       "feature groups assigned correctly")
 
-## Standardisation uses training statistics only
+## Standardization uses training statistics only
 std <- standardise(dat$x_train, dat$x_eval)
 check(max(abs(colMeans(std$train))) < 1e-10,
-      "standardised training columns have mean 0")
+      "standardized training columns have mean 0")
 check(max(abs(apply(std$train, 2, sd) - 1)) < 1e-10,
-      "standardised training columns have SD 1")
+      "standardized training columns have SD 1")
 
 ## ---- Models fit and produce valid probabilities -----------------------------
 logistic <- fit_logistic(std$train, dat$y_train)
@@ -189,12 +189,12 @@ toy_y <- c(1, 0, 1, 0)
 toy_p <- c(0.9, 0.8, 0.2, 0.1)
 curve <- profit_curve(toy_y, toy_p, contact_cost = 5, margin = 100)
 check(near(curve$realised_profit, c(95, 90, 185, 180)),
-      "realised profit curve arithmetic is correct")
+      "realized profit curve arithmetic is correct")
 check(near(curve$expected_profit, c(85, 160, 175, 180)),
       "expected profit curve arithmetic is correct")
 check(optimal_depth(curve, "expected")$depth == 4 &&
         optimal_depth(curve, "realised")$depth == 3,
-      "optimal depth differs between expected and realised bases")
+      "optimal depth differs between expected and realized bases")
 curve_expensive <- profit_curve(toy_y, toy_p, contact_cost = 60,
                                 margin = 100)
 check(optimal_depth(curve_expensive, "expected")$depth == 2,

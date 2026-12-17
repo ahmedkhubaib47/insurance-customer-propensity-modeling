@@ -1,13 +1,13 @@
 #' Propensity models: logistic regression and LASSO
 #'
 #' Both models treat the 85 benchmark predictors as numeric codes, as in
-#' the original analysis. The logistic baseline is fitted on standardised
+#' the original analysis. The logistic baseline is fitted on standardized
 #' predictors so coefficients are comparable (odds ratio per 1 SD); the
-#' LASSO uses glmnet's internal standardisation with the penalty chosen by
-#' 10-fold cross-validation maximising AUC, matching the ranking objective
+#' LASSO uses glmnet's internal standardization with the penalty chosen by
+#' 10-fold cross-validation maximizing AUC, matching the ranking objective
 #' of the targeting problem.
 
-#' Standardise predictors using training means and standard deviations.
+#' Standardize predictors using training means and standard deviations.
 standardise <- function(x_train, x_eval) {
   centre <- colMeans(x_train)
   scale_ <- apply(x_train, 2, sd)
@@ -81,7 +81,7 @@ logistic_coefficients <- function(model) {
 #' simple ensemble: with 348 training positives, learned stacking weights
 #' would themselves be noisy, and averaging is known to improve proper
 #' scoring rules when component errors are imperfectly correlated. Weights
-#' are normalised to sum to 1; the result is a probability vector.
+#' are normalized to sum to 1; the result is a probability vector.
 #'
 #' @param prob_list List of equal-length probability vectors.
 #' @param weights Optional non-negative weights (default: equal).

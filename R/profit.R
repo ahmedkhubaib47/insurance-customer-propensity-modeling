@@ -7,7 +7,7 @@
 #' \itemize{
 #'   \item ex-ante expected profit, sum(p_i * margin - cost) over targeted
 #'     customers, which is the curve available when the decision is made;
-#'   \item ex-post realised profit on the evaluation set, using actual
+#'   \item ex-post realized profit on the evaluation set, using actual
 #'     buyers captured, which shows what the rule would have earned.
 #' }
 #' Cost and margin are stated assumptions, not estimates from the benchmark
@@ -22,7 +22,7 @@
 #' @param contact_cost Assumed cost per contacted customer.
 #' @param margin Assumed contribution margin per policy sold.
 #' @return Data frame with one row per depth: buyers captured, precision,
-#'   expected (ex-ante) profit and realised (ex-post) profit.
+#'   expected (ex-ante) profit and realized (ex-post) profit.
 profit_curve <- function(y, prob, contact_cost, margin) {
   ord <- order(prob, decreasing = TRUE)
   y_ranked <- y[ord]
@@ -39,10 +39,10 @@ profit_curve <- function(y, prob, contact_cost, margin) {
   )
 }
 
-#' Profit-maximising targeting depth from a profit curve.
+#' Profit-maximizing targeting depth from a profit curve.
 #'
 #' @param curve Output of [profit_curve()].
-#' @param basis "expected" (ex-ante, the decision rule) or "realised"
+#' @param basis "expected" (ex-ante, the decision rule) or "realized"
 #'   (ex-post optimum, shown only to gauge decision regret).
 optimal_depth <- function(curve, basis = c("expected", "realised")) {
   basis <- match.arg(basis)
@@ -61,8 +61,8 @@ optimal_depth <- function(curve, basis = c("expected", "realised")) {
 
 #' Sensitivity grid over contact cost and policy margin.
 #'
-#' For each scenario: break-even probability, ex-ante profit-maximising
-#' depth, expected and realised profit at that depth, and the same
+#' For each scenario: break-even probability, ex-ante profit-maximizing
+#' depth, expected and realized profit at that depth, and the same
 #' quantities under the fixed top-800 rule for comparison.
 profit_scenarios <- function(y, prob, contact_costs, margins,
                              reference_depth = 800) {
