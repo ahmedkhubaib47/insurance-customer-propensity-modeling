@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Insurance Customer Propensity Modeling"
+abstract: "This repository reconstructs a predictive risk modeling study of caravan insurance policy purchase on the public TICDATA2000 benchmark (5,822 training customers with 348 buyers; 4,000 evaluation customers with 238 buyers) and extends it from ranking accuracy to targeting decisions."
+authors:
+  - given-names: Ahmed
+    family-names: Khubaib
+version: "0.2.0"
+date-released: "2026-12-17"
+keywords:
+  - propensity modeling
+  - logistic regression
+  - LASSO
+  - calibration
+  - targeting
+  - TICDATA2000

@@ -1,15 +1,23 @@
 # Insurance Customer Propensity Modeling
 
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
+
+This repository reconstructs a predictive risk modeling study of caravan insurance policy purchase on the public TICDATA2000 benchmark (5,822 training customers with 348 buyers; 4,000 evaluation customers with 238 buyers) and extends it from ranking accuracy to targeting decisions. Logistic regression, LASSO logistic regression, a spline GAM-style logistic model, and probability-averaging ensembles are compared on the untouched evaluation set: AUCs range from 0.7087 (LASSO at `lambda.1se`) to 0.7304 (three-model ensemble), and no pairwise AUC difference is statistically significant by paired DeLong tests. The LASSO at `lambda.min` captures 114 of 238 buyers in the top 800 customers (precision 14.25%, lift 2.39× over random selection) and is already well calibrated (calibration slope 0.936; 0.998 after Platt recalibration fitted only on cross-fitted training predictions). Profit curves under stated cost and margin scenarios show that the profit-maximizing targeting depth varies from 80 to nearly all 4,000 customers across plausible economics, so a fixed top-800 rule is defensible only for a narrow band of costs and margins. Bootstrap analysis puts top-800 captures at 114 with a 95% interval of 95–135, and recorded results from the original project are reported separately for comparison.
+
 Classification project predicting which insurance customers are most likely to purchase a caravan insurance policy, built around a practical question: with a limited marketing budget, whom should the company contact first — and how many customers is it worth contacting at all?
 
 The analysis goes beyond a single AUC number. It compares a logistic regression baseline, LASSO, a GAM-style spline logistic model and probability-averaging ensembles; checks whether the predicted probabilities are *calibrated* enough to price targeting decisions; converts rankings into profit curves under explicit cost/margin scenarios; and quantifies uncertainty with bootstrap resampling of both the evaluation metrics and the LASSO coefficients themselves.
 
-## Problem
+## Research question and contribution
 
 Direct marketing to an entire customer base is expensive and mostly wasted. A propensity model that ranks customers by purchase probability lets a firm concentrate a fixed contact budget on the customers most likely to convert. Two distinct questions follow:
 
 1. **Ranking:** does the model order customers well (AUC, lift, captures at a fixed budget)?
 2. **Decision:** given contact costs and policy margins, how deep should targeting go, and are the probabilities accurate enough to make that call (calibration, profit curves, cost-weighted thresholds)?
+
+The contribution is to evaluate propensity models as decision tools rather than ranking devices alone: calibration, profit-maximizing targeting depth, cost-weighted thresholds, and bootstrap stability of both targeting metrics and LASSO coefficients are reported alongside AUC, with recalibrators fitted without access to evaluation outcomes.
 
 ## Dataset
 
@@ -42,6 +50,8 @@ Targeting the model's top 800 customers captures roughly 2.6× as many buyers as
 ## Reconstruction Disclosure
 
 This repository is a **reconstruction** of the original project from its documented methodology, run on the **real public TICDATA2000 benchmark data** downloaded from UCI. The training/evaluation sizes and positive counts match the recorded figures exactly. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction stands in its place and is labeled as such. All numbers below come from actually running `scripts/run_analysis.R`; machine-readable outputs are in `results/`.
+
+**Provenance, access, and licensing.** TICDATA2000 is the Insurance Company Benchmark (COIL 2000) dataset distributed by the UCI Machine Learning Repository. `scripts/download_data.R` fetches the public files into `data/raw/` (git-ignored, not redistributed here); a 200-row sample is in `data/sample/`. Users should consult the UCI Machine Learning Repository terms for the dataset before reuse and cite the benchmark as below.
 
 ## Methodology
 
@@ -164,7 +174,7 @@ For deployment under base-case-like economics, the defensible choice is the LASS
 - Profit and threshold results depend entirely on assumed contact costs and margins, which are illustrative scenarios, not estimates from the benchmark data. Realized profits are ex-post on one evaluation set.
 - The spline model is unpenalized; a penalized GAM (e.g. ridge on spline bases) or gradient-boosting benchmark under the same protocol would be natural extensions.
 
-## How to run
+## Reproducibility
 
 ```bash
 Rscript scripts/download_data.R  # fetch public data into data/raw/
@@ -214,6 +224,8 @@ results/
 data/sample/       200-row sample of the training data
 ```
 
+Environment and seeds: results were generated with R 4.3.3 (see `results/session_info.txt`); dependencies are declared in `DESCRIPTION` (`glmnet`, `pROC`, `jsonlite`, and `splines`, which ships with R). The analysis seed is fixed at 20261214 in `scripts/run_analysis.R`, so rerunning the commands above from the repository root (after the one-time data download) regenerates the tables, figures, and `results/summary.json`.
+
 ## Status
 
 Reconstructed implementation complete and tested on the real public benchmark data, as labeled above, including calibration, profit-curve, bootstrap-stability, spline-GAM, ensemble and threshold analyses. Original code recovery is still in progress; where original code cannot be recovered, this reconstruction from the documented methodology stands in its place and is labeled as such.
@@ -224,6 +236,35 @@ Reconstructed implementation complete and tested on the real public benchmark da
 - Nested cross-validation for penalty and variable selection inside calibration cross-fitting
 - Uplift modeling if a randomized contact experiment becomes available (propensity to buy ≠ incremental effect of contact)
 
+## References
+
+- Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, 78(1), 1–3.
+- DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988). Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. *Biometrics*, 44(3), 837–845.
+- Dua, D., and Graff, C. (2019). UCI Machine Learning Repository. University of California, Irvine, School of Information and Computer Sciences.
+- Hastie, T., Tibshirani, R., and Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.). Springer.
+- Platt, J. C. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In *Advances in Large Margin Classifiers*. MIT Press.
+- Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. *Journal of the Royal Statistical Society, Series B*, 58(1), 267–288.
+- van der Putten, P., and van Someren, M. (Eds.). (2000). *CoIL Challenge 2000: The Insurance Company Case*. Sentient Machine Research, Amsterdam. (Source of the TICDATA2000 benchmark.)
+- Zadrozny, B., and Elkan, C. (2002). Transforming classifier scores into accurate multiclass probability estimates. *Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 694–699. (Isotonic calibration.)
+
+## Citation
+
+If you use this work, please cite it as:
+
+> Khubaib, A. (2026). *Insurance Customer Propensity Modeling* (Version 0.2.0) [Software]. Reconstructed implementation; see the status and limitations sections above for data provenance and scope.
+
+```bibtex
+@misc{khubaib2026insurancepropensity,
+  author  = {Khubaib, Ahmed},
+  title   = {Insurance Customer Propensity Modeling},
+  year    = {2026},
+  version = {0.2.0},
+  note    = {Reconstructed implementation; see README for data provenance and scope}
+}
+```
+
+Machine-readable citation metadata are in [`CITATION.cff`](CITATION.cff).
+
 ## Author
 
-**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
